@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<!-- V1 Simple Minimal | GitHub→Vercel | AI Website Factory -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anshika Makeover Salon | Professional Beauty Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --bg: #fff;
+            --surface: #f9fafb;
+            --text: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --radius: 8px;
+            --container: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Layout */
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400&q=85');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.03em;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--text);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text);
+            background: var(--surface);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05);
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Services */
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            padding: 40px;
+            background: var(--surface);
+            border-radius: 16px;
+            transition: transform 0.3s, background 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.25rem;
+            margin-bottom: 24px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .counter-card {
+            padding: 24px;
+            background: var(--surface);
+            border-radius: 12px;
+        }
+
+        .counter-card .number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .counter-card span {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--surface);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card .author {
+            font-weight: 700;
+            display: block;
+        }
+
+        .testimonial-card .rating {
+            color: #fbbf24;
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-img:hover {
+            opacity: 0.9;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 80px 24px;
+            border-radius: 24px;
+            margin: 60px auto;
+            max-width: var(--container);
+        }
+
+        .cta-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+
+        .cta-banner .btn {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .contact-card {
+            padding: 32px;
+            background: var(--surface);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .contact-card h4 {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .contact-card a, .contact-card p {
+            color: var(--muted);
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .copyright {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">ANSHIKA MAKEOVER</a>
+                <div class="nav-links" id="navLinks">
+                    <a href="#services">Services</a>
+                    <a href="#about">About</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="reveal">Elevate Your Natural Radiance.</h1>
+            <p class="reveal">Premium beauty services and professional makeovers tailored to your unique style in the heart of Kanpur.</p>
+            <div class="cta-group reveal">
+                <a href="https://wa.me/919555188445" target="_blank" class="btn btn-primary">Book Appointment</a>
+                <a href="#services" class="btn btn-outline">Explore Services</a>
+            </div>
+            <div class="stats-bar reveal">
+                <div class="stat-item">
+                    <h3 data-count="10">0</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-count="5000">0</h3>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4.9</h3>
+                    <p>Google Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our Services</h2>
+                <p>Meticulously crafted beauty solutions for every occasion.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <h3>Bridal Makeover</h3>
+                    <p>Exquisite wedding day transformations featuring luxury products and timeless techniques.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Hair Artistry</h3>
+                    <p>Professional styling, coloring, and revitalizing treatments for your healthiest hair ever.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Radiant Skin</h3>
+                    <p>Advanced facial treatments designed to rejuvenate your skin and restore natural glow.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Party Makeup</h3>
+                    <p>Stand out at any event with expert makeup application tailored to your outfit and mood.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Nail Couture</h3>
+                    <p>Premium manicures and pedicures with high-quality polishes and artistic detailing.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Essential Grooming</h3>
+                    <p>Precision waxing, threading, and grooming services for a polished, clean look.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <h2>Artistry Meets Professionalism</h2>
+                    <p>At Anshika Makeover Salon, we believe beauty is more than skin deep. With over a decade of experience, our team brings a sophisticated eye and technical mastery to every client interaction.</p>
+                    <p>Located in Kanpur, we've become the trusted destination for those seeking exceptional service and transformative results.</p>
+                    <div class="about-stats">
+                        <div class="counter-card">
+                            <span class="number" data-count="15">0</span>
+                            <span>Expert Staff</span>
+                        </div>
+                        <div class="counter-card">
+                            <span class="number" data-count="20">0</span>
+                            <span>Awards Won</span>
+                        </div>
+                        <div class="counter-card">
+                            <span class="number" data-count="100">0</span>%
+                            <span>Satisfaction</span>
+                        </div>
+                        <div class="counter-card">
+                            <span class="number" data-count="50">0</span>+
+                            <span>Modern Tools</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=85" alt="About Salon" style="width:100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Loved by Clients</h2>
+                <p>Read what our community says about their experiences.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <p>"Anshika transformed my bridal look beyond my dreams. The attention to detail was incredible. I felt so confident!"</p>
+                    <span class="author">Priya Sharma</span>
+                    <span class="rating">★★★★★</span>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p>"The best facial treatment I've ever had in Kanpur. Professional staff and a very soothing environment."</p>
+                    <span class="author">Megha Rawat</span>
+                    <span class="rating">★★★★★</span>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p>"Clean, professional, and very creative. They really listen to what you want. Highly recommended for party makeups!"</p>
+                    <span class="author">Anjali Kapoor</span>
+                    <span class="rating">★★★★★</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our Portfolio</h2>
+                <p>A glimpse into our world of beauty and transformations.</p>
+            </div>
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=85" alt="Gallery 1" class="gallery-img reveal">
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=85" alt="Gallery 2" class="gallery-img reveal">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=85" alt="Gallery 3" class="gallery-img reveal">
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="cta-banner reveal">
+            <h2>Ready for a Makeover?</h2>
+            <p style="margin-bottom: 32px; opacity: 0.9;">Book your appointment today and experience the professional touch.</p>
+            <a href="https://wa.me/919555188445" target="_blank" class="btn btn-primary">Message on WhatsApp</a>
+        </div>
+    </div>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Get in Touch</h2>
+                <p>Visit our salon or contact us for inquiries.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card reveal">
+                    <h4>Visit Us</h4>
+                    <p>6B/123, Awas vikas, Hanspuram, Naubasta, Kanpur, UP 208021</p>
+                </div>
+                <div class="contact-card reveal">
+                    <h4>Call Us</h4>
+                    <a href="tel:+919555188445">+91 95551 88445</a>
+                </div>
+                <div class="contact-card reveal">
+                    <h4>WhatsApp</h4>
+                    <a href="https://wa.me/919555188445" target="_blank">Chat with us directly</a>
+                </div>
+            </div>
+            <div class="map-wrapper reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3573.578635815617!2d80.3168856!3d26.3889158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c3866385d3999%3A0xc3f17387431e6b82!2s6B%2F123%2C%20Awas%20Vikas%20Colony%2C%20Hanspuram%2C%20Naubasta%2C%20Kanpur%2C%20Uttar%20Pradesh%20208021!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span class="footer-logo">ANSHIKA MAKEOVER</span>
+            <p class="copyright">&copy; 2024 Anshika Makeover Salon. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll Reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Trigger counters if they exist in this entry
+                    const counters = entry.target.querySelectorAll('[data-count]');
+                    counters.forEach(counter => animateCounter(counter));
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Counter Animation
+        function animateCounter(el) {
+            if (el.dataset.animated === 'true') return;
+            const target = +el.dataset.count;
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const update = () => {
+                current += step;
+                if (current < target) {
+                    el.innerText = Math.floor(current);
+                    requestAnimationFrame(update);
+                } else {
+                    el.innerText = target;
+                }
+            };
+            update();
+            el.dataset.animated = 'true';
+        }
+
+        // WhatsApp Link blank handling
+        document.querySelectorAll('a[href^="https://wa.me"]').forEach(link => {
+            link.setAttribute('target', '_blank');
+        });
+    </script>
+</body>
+</html>
